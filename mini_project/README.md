@@ -68,4 +68,4 @@ streamlit run app.py
 
 ### Live App Link (Streamlit Community Cloud)
 - **Main file path:** `mini_project/app.py` (branch `main`)
-- **Live URL:** *[Deploy on share.streamlit.io with `main` branch → `mini_project/app.py` and add `GROQ_API_KEY` in App Secrets, then paste URL here]*
+- **Live URL:** *https://myaiportfolio44110163-munbhyenwkfdrz4bffvzcp.streamlit.app/*
