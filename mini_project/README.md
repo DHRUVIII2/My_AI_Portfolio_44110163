@@ -21,7 +21,7 @@ All prompts are documented in [`prompts/prompts.md`](prompts/prompts.md).
 1. **CSV Upload & Pandas Validation:** `st.file_uploader` (or built-in `data/word_list.csv`) loads the dataset into Pandas, checks all 5 required columns, and blocks empty/malformed files with clear `st.error` messages.
 2. **Pandas Filtering & Progress Tracking:** Level filtering (`All`, `Basic`, `Intermediate`, `Advanced`), unlearned-only filtering, counts, and mastery percentages are computed **100% in Pandas** — never by the LLM.
 3. **Single-Row Groq Study Pack:** Only the active flashcard row (`word`, `part_of_speech`, `meaning`, `level`) is sent to Groq (never the entire CSV) to generate 2 example sentences, `meaning_used`, `synonyms`, and `antonyms` as strict JSON.
-4. **Critical AI Rule — Meaning Consistency Verification:** Python compares the AI's returned `meaning_used` against the CSV `meaning` (`verify_meaning_consistency`) and displays either **Meaning Verified ✓** or **Meaning Mismatch Flagged ⚠**.
+4. **Critical AI Rule — Meaning Consistency Verification:** Python compares the AI's returned `meaning_used` against the CSV `meaning` (`verify_meaning_consistency`) and displays either **`✅ Verified Match`** or **`⚠️ Meaning Mismatch`**.
 5. **Quiz Generation & Anti-Hallucination Check:** Only the 2–6 user-selected words are sent to Groq for fill-in-the-blank questions. Python (`validate_quiz_items`) rejects any invented word not in the selected Pandas rows and grades answers deterministically.
 6. **Flip Flashcards & CSV Export:** Uses `st.session_state` for flip state, card navigation, learned-status toggling, and downloading `word_list_updated.csv`.
 

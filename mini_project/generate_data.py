@@ -42,9 +42,9 @@ WORDS = [
     ("honest", "Adjective", "free of deceit; truthful and sincere", "Basic", "Yes"),
     ("improve", "Verb", "to make or become better", "Basic", "Yes"),
     # Intermediate (35 words, includes multiple-meaning edge cases)
-    ("bank", "Noun", "the sloping land beside a river or stream", "Intermediate", "No"),
+    ("bank", "Noun", "the sloping land alongside a river or stream", "Basic", "No"),
+    ("crane", "Noun", "a large tall wading bird with long legs and a long neck", "Intermediate", "No"),
     ("bark", "Noun", "the tough protective outer sheath of a tree trunk", "Intermediate", "No"),
-    ("crane", "Noun", "a tall machine used for lifting heavy objects", "Intermediate", "No"),
     ("date", "Noun", "a sweet brown fruit from a palm tree", "Intermediate", "No"),
     ("light", "Verb", "to ignite or cause something to start burning", "Intermediate", "No"),
     ("match", "Noun", "a short wooden stick coated to produce fire when struck", "Intermediate", "No"),

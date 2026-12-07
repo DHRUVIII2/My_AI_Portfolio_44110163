@@ -26,18 +26,21 @@ STOPWORDS = {
     "from", "that", "this", "is", "are", "be", "as", "at", "it", "into", "one",
     "ones", "someone", "something", "being", "having", "showing", "used", "make",
     "made", "more", "very", "not", "without", "which", "who", "whom", "whose",
+    "tall", "long", "short", "large", "small", "big", "little", "heavy", "light",
+    "object", "objects", "thing", "things", "person", "state", "quality", "action",
 }
 
 FLASHCARD_SYSTEM_PROMPT = (
     "You are a precise lexicographer and verbal aptitude tutor.\n"
     "Follow these strict rules:\n"
     "1. Use ONLY the exact dictionary meaning provided by the user. Never switch to an "
-    "alternate meaning of a polysemous word (e.g., if 'bank' means 'land beside a river', "
-    "do NOT write sentences about money or finance).\n"
-    "2. Write safe, educational, non-offensive example sentences suitable for aptitude and "
+    "alternate meaning of a polysemous word (e.g., if 'bank' means 'land alongside a river', "
+    "do NOT write sentences about money or finance; if 'crane' means 'wading bird', do NOT write about construction machinery).\n"
+    "2. Write 2 safe, educational, non-offensive example sentences suitable for aptitude and "
     "verbal test preparation.\n"
-    "3. If the word appears misspelt or nonsensical for the given meaning, set "
-    "\"is_misspelt\": true and provide \"suggested_spelling\".\n"
+    "3. If the word appears misspelt (e.g., 'accomodate') or nonsensical for the given meaning, "
+    "do NOT break JSON formatting: set \"is_misspelt\": true, provide \"suggested_spelling\", "
+    "and still return valid JSON with helpful sentences.\n"
     "4. Return ONLY valid JSON with no markdown fences or extra commentary."
 )
 
@@ -325,11 +328,16 @@ def load_and_validate_csv(source: Any) -> tuple[pd.DataFrame | None, str | None]
 
     df.columns = [str(col).strip().lower() for col in df.columns]
     missing_cols = [col for col in REQUIRED_COLUMNS if col not in df.columns]
-    if missing_cols:
+    extra_cols = [col for col in df.columns if col not in REQUIRED_COLUMNS]
+    if missing_cols or extra_cols:
+        parts = []
+        if missing_cols:
+            parts.append(f"Missing required column(s): {', '.join(missing_cols)}")
+        if extra_cols:
+            parts.append(f"Unexpected column(s): {', '.join(extra_cols)}")
         return (
             None,
-            f"Missing required column(s): {', '.join(missing_cols)}. "
-            f"Expected columns: {', '.join(REQUIRED_COLUMNS)}.",
+            f"{'; '.join(parts)}. Expected exact 5 columns: {', '.join(REQUIRED_COLUMNS)}.",
         )
 
     df = df[REQUIRED_COLUMNS].copy()
@@ -443,11 +451,11 @@ def verify_meaning_consistency(
     union = len(csv_tokens | ai_tokens)
     jaccard = overlap / union if union else 0.0
 
-    # Require either semantic token overlap or explicit positive match with non-zero overlap
-    if not ai_self_flag or (overlap == 0 and jaccard < 0.12):
+    # Require explicit positive match and meaningful core-token overlap
+    if not ai_self_flag or overlap == 0 or jaccard < 0.15:
         return (
             False,
-            f"Potential meaning drift detected (CSV: '{csv_meaning}' vs AI: '{ai_meaning_used}').",
+            f"Meaning drift detected (CSV: '{csv_meaning}' vs AI: '{ai_meaning_used}').",
         )
     return True, "AI meaning aligns with the CSV dictionary meaning."
 
@@ -529,8 +537,6 @@ def generate_flashcard_study_pack(api_key: str, row: pd.Series) -> tuple[dict[st
         "consistency_note": consistency_note,
         "example_sentences": [str(s).strip() for s in sentences[:2]],
         "synonyms_antonyms_json": {
-            "word": str(row["word"]),
-            "meaning": str(row["meaning"]),
             "synonyms": [str(x).strip() for x in synonyms] if isinstance(synonyms, list) else [],
             "antonyms": [str(x).strip() for x in antonyms] if isinstance(antonyms, list) else [],
         },
@@ -695,12 +701,12 @@ def render_flashcard(row: pd.Series, ai_pack: dict[str, Any] | None, is_flipped:
             )
 
         badge_cls = "pill-verified" if ai_pack["is_consistent"] else "pill-mismatch"
-        badge_txt = "Meaning Verified ✓" if ai_pack["is_consistent"] else "Meaning Mismatch Flagged ⚠"
+        badge_txt = "✅ Verified Match" if ai_pack["is_consistent"] else "⚠️ Meaning Mismatch"
         meaning_used_esc = html.escape(ai_pack["meaning_used"])
         note_esc = html.escape(ai_pack["consistency_note"])
 
         sentences_html = "".join(
-            f'<div class="sentence-item">{idx}. {html.escape(sent)}</div>'
+            f'<div class="sentence-item"><strong>Example Sentence {idx}:</strong> {html.escape(sent)}</div>'
             for idx, sent in enumerate(ai_pack["example_sentences"], start=1)
         )
 
@@ -716,7 +722,7 @@ def render_flashcard(row: pd.Series, ai_pack: dict[str, Any] | None, is_flipped:
                 <span style="font-size:0.84rem; color:#cbd5e1;">{note_esc}</span>
             </div>
             <div style="font-size:0.85rem; color:#94a3b8; margin-bottom:0.75rem;">
-                <strong>AI Meaning Used:</strong> {meaning_used_esc}
+                <strong>Meaning Used:</strong> {meaning_used_esc}
             </div>
             <div style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; color:#7dd3fc; font-weight:700; margin-bottom:0.4rem;">
                 AI Example Sentences (Meaning-Consistent)
@@ -864,25 +870,27 @@ def main() -> None:
         )
     with m2:
         st.markdown(
-            f'<div class="glass-metric"><div class="metric-label">Filtered Study Deck</div><div class="metric-value">{len(filtered_df)}</div></div>',
+            f'<div class="glass-metric"><div class="metric-label">Learned / Unlearned</div><div class="metric-value">{stats["learned"]} / {stats["unlearned"]}</div></div>',
             unsafe_allow_html=True,
         )
     with m3:
         st.markdown(
-            f'<div class="glass-metric"><div class="metric-label">Learned</div><div class="metric-value">{stats["learned"]} / {stats["total"]}</div></div>',
+            f'<div class="glass-metric"><div class="metric-label">Completion %</div><div class="metric-value">{stats["mastery_pct"]}%</div></div>',
             unsafe_allow_html=True,
         )
     with m4:
         st.markdown(
-            f'<div class="glass-metric"><div class="metric-label">Mastery Progress</div><div class="metric-value">{stats["mastery_pct"]}%</div></div>',
+            f'<div class="glass-metric"><div class="metric-label">Filtered Study Deck</div><div class="metric-value">{len(filtered_df)}</div></div>',
             unsafe_allow_html=True,
         )
 
     st.progress(min(stats["mastery_pct"] / 100.0, 1.0))
 
-    # Sidebar Download Updated CSV
+    # Sidebar Level Breakdown & Download Updated CSV
     with st.sidebar:
         st.markdown("---")
+        st.markdown("### 📊 Progress Breakdown")
+        st.dataframe(stats["level_summary"], width="stretch", hide_index=True)
         csv_bytes = df.to_csv(index=False).encode("utf-8")
         st.download_button(
             label="⬇️ Download Updated CSV",
@@ -920,6 +928,11 @@ def main() -> None:
                 f"Filter: **{level_choice}** ({'Unlearned Only' if unlearned_only else 'All Statuses'})"
             )
             render_flashcard(current_row, ai_pack, st.session_state.is_flipped)
+            if ai_pack and ai_pack.get("is_misspelt"):
+                sugg_text = ai_pack.get("suggested_spelling", "") or "check spelling"
+                st.warning(
+                    f"Spelling Notice for '{current_row['word']}': suggested spelling is '{sugg_text}'."
+                )
 
             c1, c2, c3 = st.columns(3)
             with c1:
