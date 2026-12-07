@@ -1,0 +1,101 @@
+word,part_of_speech,meaning,level,learned
+abundant,Adjective,existing or available in large quantities,Basic,No
+accurate,Adjective,correct in all details without error,Basic,Yes
+adapt,Verb,to adjust to new conditions or surroundings,Basic,No
+adequate,Adjective,satisfactory or acceptable in quality or quantity,Basic,No
+amaze,Verb,to surprise someone greatly,Basic,Yes
+ancient,Adjective,belonging to the very distant past,Basic,Yes
+anxious,Adjective,experiencing worry or unease about something uncertain,Basic,No
+assist,Verb,to help someone by doing part of their work,Basic,Yes
+bargain,Noun,an item bought at a lower price than usual,Basic,No
+benefit,Noun,an advantage or profit gained from something,Basic,Yes
+brief,Adjective,of short duration or using few words,Basic,No
+calm,Adjective,not showing or feeling nervousness or anger,Basic,Yes
+capture,Verb,to take into one's possession or control by force,Basic,No
+cautious,Adjective,careful to avoid potential problems or dangers,Basic,No
+combine,Verb,to join or merge together to form a single unit,Basic,Yes
+compare,Verb,to note similarities and differences between two things,Basic,No
+confirm,Verb,to establish the truth or correctness of something,Basic,No
+connect,Verb,to bring together so that a real or notional link is made,Basic,Yes
+courage,Noun,the ability to do something that frightens one,Basic,No
+curious,Adjective,eager to know or learn something,Basic,Yes
+debate,Noun,a formal discussion on a particular matter,Basic,No
+decade,Noun,a period of ten years,Basic,Yes
+decline,Verb,to politely refuse an invitation or offer,Basic,No
+defend,Verb,to protect from harm or danger,Basic,No
+delay,Verb,to make someone or something late or slow,Basic,Yes
+eager,Adjective,wanting to do or have something very much,Basic,No
+effort,Noun,a vigorous or determined attempt,Basic,Yes
+expand,Verb,to become or make larger or more extensive,Basic,No
+familiar,Adjective,well known from long or close association,Basic,No
+flexible,Adjective,able to be easily modified to respond to altered circumstances,Basic,No
+frequent,Adjective,occurring or done many times at short intervals,Basic,Yes
+genuine,Adjective,truly what something is said to be; authentic,Basic,No
+harmony,Noun,the quality of forming a pleasing and consistent whole,Basic,No
+honest,Adjective,free of deceit; truthful and sincere,Basic,Yes
+improve,Verb,to make or become better,Basic,Yes
+bank,Noun,the sloping land beside a river or stream,Intermediate,No
+bark,Noun,the tough protective outer sheath of a tree trunk,Intermediate,No
+crane,Noun,a tall machine used for lifting heavy objects,Intermediate,No
+date,Noun,a sweet brown fruit from a palm tree,Intermediate,No
+light,Verb,to ignite or cause something to start burning,Intermediate,No
+match,Noun,a short wooden stick coated to produce fire when struck,Intermediate,No
+seal,Verb,to close or fasten an envelope or container securely,Intermediate,No
+spring,Noun,a natural source of water flowing out from the ground,Intermediate,No
+abstain,Verb,to restrain oneself from doing or enjoying something,Intermediate,No
+alleviate,Verb,"to make suffering, deficiency, or a problem less severe",Intermediate,No
+ambiguous,Adjective,open to more than one interpretation; not clear,Intermediate,No
+amplify,Verb,"to increase the volume, strength, or detail of something",Intermediate,Yes
+assert,Verb,to state a fact or belief confidently and forcefully,Intermediate,No
+benevolent,Adjective,well meaning and kindly,Intermediate,No
+candid,Adjective,truthful and straightforward; frank,Intermediate,Yes
+coherent,Adjective,logical and consistent; easy to understand,Intermediate,No
+compel,Verb,to force or oblige someone to do something,Intermediate,No
+concise,Adjective,giving a lot of information clearly and in a few words,Intermediate,Yes
+contemplate,Verb,to look thoughtfully at something for a long time,Intermediate,No
+credible,Adjective,able to be believed; convincing,Intermediate,No
+deduce,Verb,to arrive at a fact or conclusion by reasoning,Intermediate,No
+diligent,Adjective,having or showing care and conscientiousness in one's work,Intermediate,Yes
+disrupt,Verb,"to interrupt an event, activity, or process by causing disturbance",Intermediate,No
+diverse,Adjective,showing a great deal of variety; very different,Intermediate,No
+eloquent,Adjective,fluent or persuasive in speaking or writing,Intermediate,No
+emulate,Verb,to match or surpass a person or achievement by imitation,Intermediate,No
+endorse,Verb,to declare one's public approval or support of,Intermediate,No
+feasible,Adjective,possible to do easily or conveniently,Intermediate,No
+fluctuate,Verb,to rise and fall irregularly in number or amount,Intermediate,No
+foster,Verb,to encourage the development of something desirable,Intermediate,Yes
+impartial,Adjective,treating all rivals or disputants equally; fair,Intermediate,No
+inevitable,Adjective,certain to happen; unavoidable,Intermediate,No
+mitigate,Verb,"to make less severe, serious, or painful",Intermediate,No
+plausible,Adjective,seeming reasonable or probable,Intermediate,No
+resilient,Adjective,able to withstand or recover quickly from difficult conditions,Intermediate,No
+aberration,Noun,"a departure from what is normal, usual, or expected",Advanced,No
+acumen,Noun,the ability to make good judgments and quick decisions,Advanced,No
+alacrity,Noun,brisk and cheerful readiness,Advanced,No
+anachronism,Noun,a thing belonging to a period other than that in which it exists,Advanced,No
+apathy,Noun,"lack of interest, enthusiasm, or concern",Advanced,No
+arcane,Adjective,understood by few; mysterious or secret,Advanced,No
+audacious,Adjective,showing a willingness to take surprisingly bold risks,Advanced,No
+bolster,Verb,to support or strengthen,Advanced,No
+cacophony,Noun,"a harsh, discordant mixture of sounds",Advanced,No
+capricious,Adjective,given to sudden and unaccountable changes of mood or behavior,Advanced,No
+circumspect,Adjective,wary and unwilling to take risks,Advanced,No
+clandestine,Adjective,kept secret or done secretively,Advanced,No
+cognizant,Adjective,having knowledge or being aware of,Advanced,No
+corroborate,Verb,to confirm or give support to a statement or theory,Advanced,No
+disparate,Adjective,essentially different in kind; not allowing comparison,Advanced,No
+ebullient,Adjective,cheerful and full of energy,Advanced,No
+ephemeral,Adjective,lasting for a very short time,Advanced,No
+equivocal,Adjective,open to more than one interpretation; ambiguous,Advanced,No
+esoteric,Adjective,intended for or likely to be understood by only a small group,Advanced,No
+exacerbate,Verb,"to make a problem, bad situation, or negative feeling worse",Advanced,No
+fastidious,Adjective,very attentive to and concerned about accuracy and detail,Advanced,No
+garrulous,Adjective,"excessively talkative, especially on trivial matters",Advanced,No
+iconoclast,Noun,a person who attacks or criticizes cherished beliefs or institutions,Advanced,No
+impetuous,Adjective,acting or done quickly and without thought or care,Advanced,No
+laconic,Adjective,using very few words,Advanced,No
+magnanimous,Adjective,"generous or forgiving, especially toward a rival",Advanced,No
+obfuscate,Verb,"to render obscure, unclear, or unintelligible",Advanced,No
+pragmatic,Adjective,dealing with things sensibly and realistically,Advanced,No
+ubiquitous,Adjective,"present, appearing, or found everywhere",Advanced,No
+zealous,Adjective,having or showing great energy or enthusiasm in pursuit of a cause,Advanced,No
