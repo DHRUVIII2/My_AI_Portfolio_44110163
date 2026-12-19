@@ -1,6 +1,6 @@
 # Generative AI Portfolio — Dhruv Satyawali
 
-- **Name & Role:** Dhruv Satyawali (Software & Generative AI Developer)
+- **Name:** Dhruv Satyawali 
 - **Roll Number:** `44110163`
 - **Course:** Generative AI Placement Training Programme (T.I.M.E.)
 - **Live Mini-Project App:** [AI-31 Vocabulary Flashcard Builder (Streamlit Cloud)](https://myaiportfolio44110163-munbhyenwkfdrz4bffvzcp.streamlit.app/)
