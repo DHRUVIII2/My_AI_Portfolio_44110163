@@ -9,7 +9,7 @@ A glassmorphic **Streamlit + Groq API + Pandas** web application that turns a vo
 Students preparing for aptitude and verbal tests need active-recall flashcards and contextual examples rather than static word lists. A common LLM failure mode is **meaning drift** on polysemous words (for example, writing banking sentences when the CSV defines `bank` as *the sloping land beside a river or stream*).
 
 - **Dataset:** [`data/word_list.csv`](data/word_list.csv) (generated reproducibly by [`generate_data.py`](generate_data.py))
-- **Size & Schema:** **100 curated English vocabulary rows** (exceeding the 60-row minimum) across `Basic` (35), `Intermediate` (35), and `Advanced` (30) levels, including polysemous edge cases (`bank`, `bark`, `crane`, `date`, `light`, `match`, `seal`, `spring`).
+- **Size & Schema:** **100 curated English vocabulary rows** (exceeding the 60-row minimum) across `Basic` (36), `Intermediate` (34), and `Advanced` (30) levels (`20 Learned`, `80 Unlearned`), including polysemous edge cases (`bank`, `bark`, `crane`, `date`, `light`, `match`, `seal`, `spring`).
 - **Columns:** `word`, `part_of_speech`, `meaning`, `level`, `learned` (`Yes` / `No`).
 
 ---
